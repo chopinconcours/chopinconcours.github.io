@@ -14,7 +14,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://chopinconcours.github.io/site-concours-chopin/"
+BASE = "https://chopinconcours.github.io/"
 IMAGE = BASE + "assets/img/og-image.jpg"
 LINKEDIN = "https://www.linkedin.com/company/concours-chopin-epfl-unil/"
 
@@ -67,7 +67,15 @@ def en_name(fr: str) -> str:
 
 def structured_data(fr: str, lang: str) -> list:
     if fr == "index.html":
-        return [dict({"@context": "https://schema.org"}, **ORGANIZATION)]
+        # WebSite = the site name Google shows above the result (home page of the domain only)
+        website = {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Concours Chopin Étudiant",
+            "alternateName": ["Student Chopin Competition", "chopinconcours.github.io"],
+            "url": BASE,
+        }
+        return [website, dict({"@context": "https://schema.org"}, **ORGANIZATION)] if lang == "fr" else [dict({"@context": "https://schema.org"}, **ORGANIZATION)]
     if fr == "concours-2026-2027.html":
         page = fr if lang == "fr" else en_name(fr)
         return [{

@@ -1,7 +1,8 @@
 # Site du Concours Chopin Étudiant
 
 Site du concours Chopin étudiant EPFL/UNIL, UZH/ETH et UNIGE, publié avec GitHub Pages :
-<https://chopinconcours.github.io/site-concours-chopin/> (branche `main`).
+<https://chopinconcours.github.io/> (dépôt `chopinconcours/chopinconcours.github.io`, branche `main`).
+L'ancienne adresse `…/site-concours-chopin/` redirige vers la nouvelle.
 
 ## Mettre à jour
 
